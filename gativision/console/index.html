@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#182523" />
+    <title>Lane 01 · GatiVision</title>
+    <link rel="stylesheet" href="/console/style.css" />
+    <script type="module" src="/console/lane.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <i aria-hidden="true"><b></b><b></b><b></b></i>GatiVision
+      </div>
+      <span class="lane-tag">Lane 01</span>
+      <div class="header-end">
+        <span class="sim">Simulated billing</span><time id="clock"></time>
+      </div>
+    </header>
+    <main>
+      <p id="offline" class="warning" role="alert" hidden>
+        Connection lost. Displaying the last available records. Reconnecting…
+      </p>
+      <div class="workspace">
+        <section class="monitor" aria-labelledby="monitor-title">
+          <div class="heading">
+            <div>
+              <small>LANE CAMERA</small>
+              <h1 id="monitor-title">Approach monitor</h1>
+            </div>
+            <span id="state" class="pill" role="status">Connecting</span>
+          </div>
+          <div class="viewport">
+            <img
+              id="poster"
+              src="/console/approach.webp"
+              alt="Illustrative toll lane on standby"
+            /><img
+              id="preview"
+              alt="Lane feed with detected plate and crossing line"
+              hidden
+            /><span id="caption" class="feed-label">Standby illustration</span>
+          </div>
+          <div class="controls">
+            <label
+              >Capture source<select id="source">
+                <option value="demo">Demonstration recording</option>
+                <option value="configured" disabled>
+                  Configured camera / video
+                </option>
+              </select></label
+            >
+            <div class="buttons">
+              <button class="primary" id="start" disabled>Start capture</button
+              ><button id="stop" disabled>Stop</button>
+            </div>
+          </div>
+          <div class="metrics">
+            <div><small>Frames processed</small><b id="frames">—</b></div>
+            <div>
+              <small>Crossings this session</small><b id="crossings">—</b>
+            </div>
+            <div>
+              <small>Tracking overlay</small><span class="key">Plate</span>
+              <span class="key amber">Line</span>
+            </div>
+          </div>
+          <p id="capture-error" role="alert" class="warning" hidden></p>
+        </section>
+        <section class="latest" aria-labelledby="latest-title">
+          <div class="heading">
+            <div>
+              <small>PASSAGE DECISION</small>
+              <h2 id="latest-title">Latest passage</h2>
+            </div>
+          </div>
+          <div id="waiting">
+            <span class="empty-icon" aria-hidden="true">⇥</span
+            ><strong>Waiting for a passage</strong>
+            <p>Start capture to monitor the approach.</p>
+          </div>
+          <div id="latest-data" hidden>
+            <span class="pill" id="latest-status"></span>
+            <p class="plate" id="latest-plate"></p>
+            <time id="latest-time"></time>
+            <dl>
+              <div>
+                <dt>Event</dt>
+                <dd id="latest-kind"></dd>
+              </div>
+              <div>
+                <dt>OCR candidate</dt>
+                <dd id="latest-candidate" class="mono"></dd>
+              </div>
+              <div>
+                <dt>Weakest character score</dt>
+                <dd id="latest-score"></dd>
+              </div>
+            </dl>
+            <p id="latest-reason" class="reason"></p>
+            <div class="amount">
+              <span>Passage fee</span><strong id="latest-amount"></strong>
+            </div>
+            <div id="latest-action"></div>
+          </div>
+        </section>
+      </div>
+      <section class="ledger">
+        <div class="heading">
+          <div>
+            <small>RECENT ACTIVITY</small>
+            <h2>Passage ledger</h2>
+          </div>
+          <button id="manual-open">Manual scan</button>
+        </div>
+        <div
+          class="filters"
+          id="filters"
+          aria-label="Filter recent passages"
+        ></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time · IST</th>
+                <th>Registration</th>
+                <th>Event</th>
+                <th>Decision</th>
+                <th>Fee</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <footer>Latest 200 passages <a href="/docs">API explorer ↗</a></footer>
+      </section>
+    </main>
+    <dialog id="review" aria-labelledby="review-title">
+      <div class="heading">
+        <h2 id="review-title">Review passage</h2>
+        <button data-close aria-label="Close review">×</button>
+      </div>
+      <figure>
+        <img id="evidence" alt="Retained evidence for this passage" />
+        <figcaption id="evidence-caption">Retained evidence</figcaption>
+      </figure>
+      <dl>
+        <div>
+          <dt>OCR candidate</dt>
+          <dd id="review-candidate"></dd>
+        </div>
+        <div>
+          <dt>Reason</dt>
+          <dd id="review-reason"></dd>
+        </div>
+      </dl>
+      <form id="decision">
+        <label
+          >Confirmed registration<input
+            id="plate"
+            maxlength="11"
+            autocomplete="off"
+            placeholder="KA01AB1234" /></label
+        ><label
+          >Operator note<textarea
+            id="note"
+            required
+            maxlength="300"
+            rows="3"
+          ></textarea>
+        </label>
+        <p class="warning" role="alert" id="review-error" hidden></p>
+        <button class="primary" id="confirm">Confirm plate and post fee</button
+        ><button value="dismiss">Dismiss without charge</button>
+      </form>
+    </dialog>
+    <dialog id="account" aria-labelledby="account-title">
+      <div class="heading">
+        <h2 id="account-title">Vehicle account</h2>
+        <button data-close aria-label="Close account">×</button>
+      </div>
+      <p class="plate" id="registration"></p>
+      <dl>
+        <div>
+          <dt>Registered class</dt>
+          <dd id="class"></dd>
+        </div>
+        <div>
+          <dt>This passage</dt>
+          <dd id="this-fee"></dd>
+        </div>
+        <div>
+          <dt>Unpaid passage fees</dt>
+          <dd id="dues"></dd>
+        </div>
+      </dl>
+      <h3>Simulated challans</h3>
+      <ul id="challans"></ul>
+      <div class="amount">
+        <span>Total dues</span><strong id="total"></strong>
+      </div>
+      <button id="settle" class="primary">Settle passage fees</button>
+      <div id="payment-confirm" hidden>
+        <p id="quote"></p>
+        <div class="buttons">
+          <button id="pay" class="primary">Confirm simulated payment</button
+          ><button id="cancel-payment">Cancel</button>
+        </div>
+      </div>
+      <p id="receipt" role="status"></p>
+      <p id="account-error" role="alert" class="warning" hidden></p>
+    </dialog>
+    <dialog id="manual" aria-labelledby="manual-title">
+      <div class="heading">
+        <h2 id="manual-title">Manual scan</h2>
+        <button data-close aria-label="Close manual scan">×</button>
+      </div>
+      <form id="upload">
+        <label
+          >Event<select id="event">
+            <option value="toll">Toll crossing</option>
+            <option value="parking_entry">Parking entry</option>
+            <option value="parking_exit">Parking exit</option>
+          </select></label
+        ><label
+          >Image type<select id="image-type">
+            <option value="crop">Plate crop</option>
+            <option value="frame">Lane frame</option>
+          </select></label
+        ><label
+          >Evidence · PNG or JPEG, up to 2 MB<input
+            type="file"
+            id="file"
+            required
+            accept="image/png,image/jpeg"
+        /></label>
+        <p class="warning" role="alert" id="upload-error" hidden></p>
+        <button class="primary">Run recognition</button>
+      </form>
+    </dialog>
+    <p id="announce" class="sr" role="status"></p>
+  </body>
+</html>

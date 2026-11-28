@@ -1,0 +1,62 @@
+[
+  {
+    "font": "DejaVuSansMono.ttf",
+    "width_px": 120,
+    "plates": 100,
+    "exact": 60,
+    "template_exact": 36,
+    "accepted": 5,
+    "incorrect_accepted": 0,
+    "median_ms": 0.78
+  },
+  {
+    "font": "DejaVuSansMono.ttf",
+    "width_px": 240,
+    "plates": 100,
+    "exact": 100,
+    "template_exact": 29,
+    "accepted": 91,
+    "incorrect_accepted": 0,
+    "median_ms": 0.77
+  },
+  {
+    "font": "DejaVuSansMono.ttf",
+    "width_px": 360,
+    "plates": 100,
+    "exact": 97,
+    "template_exact": 93,
+    "accepted": 80,
+    "incorrect_accepted": 0,
+    "median_ms": 0.81
+  },
+  {
+    "font": "DejaVuSerif.ttf",
+    "width_px": 120,
+    "plates": 100,
+    "exact": 17,
+    "template_exact": 4,
+    "accepted": 9,
+    "incorrect_accepted": 0,
+    "median_ms": 0.71
+  },
+  {
+    "font": "DejaVuSerif.ttf",
+    "width_px": 240,
+    "plates": 100,
+    "exact": 35,
+    "template_exact": 2,
+    "accepted": 3,
+    "incorrect_accepted": 0,
+    "median_ms": 0.81
+  },
+  {
+    "font": "DejaVuSerif.ttf",
+    "width_px": 360,
+    "plates": 100,
+    "exact": 25,
+    "template_exact": 1,
+    "accepted": 6,
+    "incorrect_accepted": 0,
+    "median_ms": 0.84
+  }
+]
